@@ -118,7 +118,7 @@
           
           <img
             src="../_static/dell.png"
-            alt="Data Analytics 482-e.8 LTS logo"
+            alt="Data Analytics 482-e.9 LTS logo"
           />
           
         </span>
@@ -211,7 +211,7 @@
       
     </a>
     <a href="../index.html"
-       title="Data Analytics">Data Analytics 482-e.8 LTS</a>
+       title="Data Analytics">Data Analytics 482-e.9 LTS</a>
   </label>
   
   
@@ -236,7 +236,11 @@
 <p class="caption" role="heading"><span class="caption-text">For Data Processing users</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Release notes</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#e-november-2026">2.0 (482-e) (November 2026)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#e-november-2026">2.0 (482-e) (November 2026)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#breaking-changes">Breaking changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#general">General</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#e-september-2026">1.9 (480-e) (September 2026)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#e-may-2026">1.8 (479-e) (May 2026)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#e-november-2025">1.6 (476-e) (November 2025)</a></li>
@@ -324,7 +328,11 @@
     <strong>Contents</strong>
     <ul>
 <li><a class="reference internal" href="#">Release notes</a><ul>
-<li><a class="reference internal" href="#e-november-2026">2.0 (482-e) (November 2026)</a></li>
+<li><a class="reference internal" href="#e-november-2026">2.0 (482-e) (November 2026)</a><ul>
+<li><a class="reference internal" href="#breaking-changes">Breaking changes</a></li>
+<li><a class="reference internal" href="#general">General</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#e-september-2026">1.9 (480-e) (September 2026)</a></li>
 <li><a class="reference internal" href="#e-may-2026">1.8 (479-e) (May 2026)</a></li>
 <li><a class="reference internal" href="#e-november-2025">1.6 (476-e) (November 2025)</a></li>
@@ -353,13 +361,25 @@ new features or bug fixes are available. Each Data Processing release is based o
 corresponding SEP release, indicated in parentheses.</p>
 <section id="e-november-2026">
 <h2 id="e-november-2026">2.0 (482-e) (November 2026)<a class="headerlink" href="#e-november-2026" title="Permalink to this heading">#</a></h2>
-<div class="admonition caution">
-<p class="admonition-title">Caution</p>
-<p>Existing scripts or API calls built against the 1.9 combined job/run model may
-need updates. See the <a class="reference internal" href="cli.html"><span class="doc std std-doc">CLI</span></a> and <a class="reference internal" href="api.html"><span class="doc std std-doc">API</span></a> references for the new
-<a class="reference internal" href="cli.html#ddpe-cli-job"><span class="std std-ref">job</span></a>, <a class="reference internal" href="cli.html#ddpe-cli-connect"><span class="std std-ref">connect</span></a>, <a class="reference internal" href="cli.html#ddpe-cli-notebook"><span class="std std-ref">notebook</span></a>,
-and <a class="reference internal" href="cli.html#ddpe-cli-run"><span class="std std-ref">run</span></a> command groups and endpoint structure.</p>
-</div>
+<section id="breaking-changes">
+<h3 id="breaking-changes">Breaking changes<a class="headerlink" href="#breaking-changes" title="Permalink to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Existing scripts or API calls built against the 1.9 combined job/run model
+may need updates. See the <a class="reference internal" href="cli.html"><span class="doc std std-doc">CLI</span></a> and <a class="reference internal" href="api.html"><span class="doc std std-doc">API</span></a> references for the new
+<a class="reference internal" href="cli.html#ddpe-cli-job"><span class="std std-ref">job</span></a>, <a class="reference internal" href="cli.html#ddpe-cli-connect"><span class="std std-ref">connect</span></a>,
+<a class="reference internal" href="cli.html#ddpe-cli-notebook"><span class="std std-ref">notebook</span></a>, and <a class="reference internal" href="cli.html#ddpe-cli-run"><span class="std std-ref">run</span></a> command groups and
+endpoint structure.</p></li>
+<li><p>There is no migration of existing 1.9 data to 2.0. Jobs, Connect servers, and
+notebook servers created in 1.9 are not available in 2.0. Recreate them in 2.0
+after upgrading. Information about past 1.9 runs, including Spark
+configuration, remains available in the Spark History Server.</p></li>
+<li><p>Spark images based on 1.9 are not compatible with 2.0. When you recreate your
+workloads, use a 2.0 image. 2.0 does not delete 1.9-based images
+automatically.</p></li>
+</ul>
+</section>
+<section id="general">
+<h3 id="general">General<a class="headerlink" href="#general" title="Permalink to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Renamed <strong>Dell Data Processing Engine</strong> to <strong>Data Processing</strong>. The CLI
 executable, configuration directory, and documentation URLs were all renamed
@@ -418,6 +438,7 @@ commands.</p></li>
 <li><p>Upgraded NVIDIA RAPIDS to 26.08.0.</p></li>
 <li><p>The Spark image’s base OS moved from Ubuntu to openSUSE Leap 16.0.</p></li>
 </ul>
+</section>
 </section>
 <section id="e-september-2026">
 <h2 id="e-september-2026">1.9 (480-e) (September 2026)<a class="headerlink" href="#e-september-2026" title="Permalink to this heading">#</a></h2>
