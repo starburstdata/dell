@@ -368,7 +368,7 @@ longer be included in a release distributed after May 2027.</p>
 </div>
 <section id="breaking-changes">
 <h3 id="breaking-changes">Breaking changes<a class="headerlink" href="#breaking-changes" title="Permalink to this heading">#</a></h3>
-<ul class="simple">
+<ul>
 <li><p>Existing scripts or API calls built against the 1.9 combined job/run model
 may need updates. See the <a class="reference internal" href="cli.html"><span class="doc std std-doc">CLI</span></a> and <a class="reference internal" href="api.html"><span class="doc std std-doc">API</span></a> references for the new
 <a class="reference internal" href="cli.html#ddpe-cli-job"><span class="std std-ref">job</span></a>, <a class="reference internal" href="cli.html#ddpe-cli-connect"><span class="std std-ref">connect</span></a>,
@@ -381,6 +381,19 @@ configuration, remains available in the Spark History Server.</p></li>
 <li><p>Spark images based on 1.9 are not compatible with 2.0. When you recreate your
 workloads, use a 2.0 image. 2.0 does not delete 1.9-based images
 automatically.</p></li>
+<li><p>Notebook servers include the Spark Connect client but no longer include a
+local Spark runtime. Creating a <code class="docutils literal notranslate"><span class="pre">SparkSession</span></code> without a remote Spark Connect
+URI fails with <code class="docutils literal notranslate"><span class="pre">Could</span> <span class="pre">not</span> <span class="pre">find</span> <span class="pre">valid</span> <span class="pre">SPARK_HOME</span></code>. To run Spark code from a
+notebook, create the session with the URI of a <a class="reference internal" href="connect-servers.html"><span class="doc std std-doc">Spark Connect
+server</span></a>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">pyspark.sql</span> <span class="kn">import</span> <span class="n">SparkSession</span>
+
+<span class="n">spark</span> <span class="o">=</span> <span class="n">SparkSession</span><span class="o">.</span><span class="n">builder</span> \
+   <span class="o">.</span><span class="n">remote</span><span class="p">(</span><span class="s2">"sc://&lt;spark-connect-host&gt;:&lt;port&gt;/token=&lt;your-token&gt;"</span><span class="p">)</span> \
+   <span class="o">.</span><span class="n">getOrCreate</span><span class="p">()</span>
+</pre></div>
+</div>
+</li>
 </ul>
 </section>
 <section id="general">
